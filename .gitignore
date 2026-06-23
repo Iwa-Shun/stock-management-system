@@ -15,3 +15,6 @@ Thumbs.db
 # Agent / local auth artifacts
 .agents/
 .codex/
+
+# MCP
+.playwright-mcp/
