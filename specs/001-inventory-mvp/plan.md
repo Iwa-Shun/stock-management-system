@@ -24,6 +24,8 @@ Gemini Canvas の画面設計とは、画面単位、表示データ、主要コ
 
 **Primary Dependencies**: Next.js, React, React DOM, TypeScript, Tailwind CSS. 追加UIライブラリはMVPでは導入しない。必要な共通UIはローカルReactコンポーネントで実装する。
 
+**Package Manager**: pnpmのみを使用する。`npm install`、`npm run`、`npx` はプロジェクト依存関係やスクリプト実行に使用しない。`.npmrc` は `save-exact=true`、`minimum-release-age=1440`、`engine-strict=true` を含めてコミットし、`pnpm-lock.yaml` を使用・コミットする。`package-lock.json` は作成・コミットしない。
+
 **Storage**: LocalStorage. `InventoryStorageRepository` が `products`, `stocks`, `stockMovements` を単一スナップショットとして読み書きする。
 
 **Testing**: Vitest または Jest + React Testing Library. ドメインロジックは単体テスト、主要画面はコンポーネント/統合テスト、MVP導線は手動確認またはPlaywright導入時のE2E候補として quickstart に記録する。
@@ -136,6 +138,8 @@ src/
 tailwind.config.ts
 postcss.config.js
 next.config.ts
+.npmrc
+pnpm-lock.yaml
 
 tests/
 ├── unit/

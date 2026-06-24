@@ -17,6 +17,14 @@
 - Component libraries: rejected for MVP because the plan only needs simple local components.
 - Plain CSS only: rejected because Tailwind CSS is the approved styling premise.
 
+## Decision: pnpm as the only package manager
+
+**Rationale**: The project package-management policy requires a single package manager to avoid lockfile drift and inconsistent dependency resolution. pnpm is the only supported tool for dependency installation and script execution.
+
+**Alternatives considered**:
+- npm: rejected because `npm install`, `npm run`, `npx`, and `package-lock.json` are not allowed for this project.
+- Multiple package managers: rejected because mixed lockfiles and scripts would weaken reproducibility.
+
 ## Decision: LocalStorage repository boundary
 
 **Rationale**: The MVP requires persistence after reload without a backend. A repository interface keeps LocalStorage details away from domain and UI code while still staying simple.

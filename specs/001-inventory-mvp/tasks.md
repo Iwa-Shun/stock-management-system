@@ -22,7 +22,7 @@
 
 **Purpose**: Next.js App Router + TypeScript + Tailwind CSS のプロジェクト骨格とテスト基盤を作成する。
 
-- [ ] T001 `package.json`, `next.config.ts`, `tsconfig.json`, `.eslintrc.json`, `tailwind.config.ts`, `postcss.config.js` にNext.js App Routerのプロジェクト設定を作成する
+- [ ] T001 `package.json`, `next.config.ts`, `tsconfig.json`, `.eslintrc.json`, `tailwind.config.ts`, `postcss.config.js`, `.npmrc`, `pnpm-lock.yaml` にNext.js App Routerとpnpmのプロジェクト設定を作成する
 - [ ] T002 `src/app/layout.tsx`, `src/app/page.tsx`, `src/app/providers.tsx`, `src/app/globals.css` に基本のApp RouterシェルとTailwindエントリを作成する
 - [ ] T003 [P] `vitest.config.ts`, `src/test/testUtils.tsx`, `tests/unit/.gitkeep`, `tests/integration/.gitkeep`, `tests/ui/.gitkeep` に単体/UIテスト基盤を設定する
 - [ ] T004 [P] `src/ui/components/Button.tsx`, `src/ui/components/FormField.tsx`, `src/ui/components/DataTable.tsx`, `src/ui/components/KpiCard.tsx`, `src/ui/components/LowStockBadge.tsx` に共通Tailwind UIプリミティブを追加する
@@ -204,7 +204,7 @@
 - [ ] T052 [P] `tests/ui/pages/gemini-canvas-alignment.test.tsx` に画面項目・画面遷移・表示列がui-contract.md と一致することを検証する
 - [ ] T053 [P] `tests/integration/local-storage-persistence.test.tsx` にLocalStorageのリロード後永続化の統合カバレッジを追加する
 - [ ] T054 手動検証シナリオを実行し、結果を `specs/001-inventory-mvp/quickstart.md` に記録する
-- [ ] T055 lint・test・buildを実行し、発見された不具合を修正する
+- [ ] T055 pnpmでlint・test・buildを実行し、発見された不具合を修正する
 
 ---
 

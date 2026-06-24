@@ -3,12 +3,12 @@
 ## Prerequisites
 
 - Node.js 20.x or newer
-- npm
+- pnpm
 
 ## Setup
 
 ```bash
-npm install
+pnpm install
 ```
 
 If the app has not been scaffolded yet, create the Next.js App Router + TypeScript + Tailwind CSS app according to `plan.md` before running the commands below.
@@ -16,7 +16,7 @@ If the app has not been scaffolded yet, create the Next.js App Router + TypeScri
 ## Run Locally
 
 ```bash
-npm run dev
+pnpm dev
 ```
 
 Expected:
@@ -28,13 +28,21 @@ Expected:
 ## Test
 
 ```bash
-npm test
+pnpm test
 ```
 
 Expected:
 - Domain tests cover SKU uniqueness, product validation, low-stock判定, inflow/outflow, negative stock prevention, movement creation, and delete rules.
 - Storage tests cover LocalStorage load/save and invalid snapshot fallback.
 - UI/integration tests cover major MVP flows.
+
+## Package Management Policy
+
+- Use pnpm as the only package manager.
+- Do not use `npm install`, `npm run`, or `npx` for project dependency management or script execution.
+- Do not create or commit `package-lock.json`.
+- Use and commit `pnpm-lock.yaml`.
+- Commit `.npmrc` with `save-exact=true`, `minimum-release-age=1440`, and `engine-strict=true`.
 
 ## Manual Validation Scenarios
 
