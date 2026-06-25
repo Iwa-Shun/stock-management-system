@@ -15,6 +15,10 @@ export type InventoryAction =
       payload: SearchCriteria;
     }
   | {
+      type: 'inventory/productRegistered';
+      payload: InventoryStorageSnapshot;
+    }
+  | {
       type: 'inventory/reset';
       payload: InventoryStorageSnapshot;
     };
@@ -36,6 +40,12 @@ export const inventoryActions = {
     return {
       type: 'inventory/searchCriteriaChanged',
       payload: criteria,
+    };
+  },
+  productRegistered(snapshot: InventoryStorageSnapshot): InventoryAction {
+    return {
+      type: 'inventory/productRegistered',
+      payload: snapshot,
     };
   },
   reset(snapshot: InventoryStorageSnapshot): InventoryAction {

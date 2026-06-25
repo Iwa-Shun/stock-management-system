@@ -1,4 +1,5 @@
 import type { ReactElement } from 'react';
+import '@testing-library/jest-dom/vitest';
 import { render, type RenderOptions } from '@testing-library/react';
 
 function renderWithProviders(

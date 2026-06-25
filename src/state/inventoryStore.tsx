@@ -95,11 +95,18 @@ export function inventoryReducer(
       return {
         ...state,
         ...action.payload,
+        initialized: true,
       };
     case 'inventory/searchCriteriaChanged':
       return {
         ...state,
         searchCriteria: action.payload,
+      };
+    case 'inventory/productRegistered':
+      return {
+        ...state,
+        ...action.payload,
+        initialized: true,
       };
     case 'inventory/reset':
       return {

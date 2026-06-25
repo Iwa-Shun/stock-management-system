@@ -61,17 +61,17 @@
 
 ### Tests for User Story 1
 
-- [ ] T014 [P] [US1] `tests/unit/domain/productRegistration.test.ts` に登録成功、重複SKU拒否、必須項目不足、在庫単位制限、初期在庫作成の商品登録ドメインテストを追加する
-- [ ] T015 [P] [US1] `tests/integration/product-registration-flow.test.tsx` に `/products/new` で商品を作成し、現在在庫0を表示する商品登録UI/統合テストを追加する
+- [x] T014 [P] [US1] `tests/unit/domain/productRegistration.test.ts` に登録成功、重複SKU拒否、必須項目不足、在庫単位制限、初期在庫作成の商品登録ドメインテストを追加する
+- [x] T015 [P] [US1] `tests/integration/product-registration-flow.test.tsx` に `/products/new` で商品を作成し、現在在庫0を表示する商品登録UI/統合テストを追加する
 
 ### Implementation for User Story 1
 
-- [ ] T016 [US1] `src/domain/services/productService.ts` に在庫作成を含む商品登録サービスを実装する
-- [ ] T017 [US1] `src/ui/pages/ProductFormView.tsx` に共通ProductFormViewを作成し、create modeで利用する
-- [ ] T018 [US1] `src/app/products/new/page.tsx` で新規作成ルートをProductFormViewへ接続する
-- [ ] T019 [US1] `src/ui/pages/ProductListView.tsx` に登録済み商品項目を表示する最小の商品一覧Viewを実装する
-- [ ] T020 [US1] `src/ui/pages/InventoryListView.tsx` に商品項目と現在在庫0を表示する最小の在庫一覧Viewを実装する
-- [ ] T021 [US1] `src/app/products/page.tsx`, `src/app/inventory/page.tsx` で商品一覧と在庫一覧ルートを接続する
+- [x] T016 [US1] `src/domain/services/productService.ts` に在庫作成を含む商品登録サービスを実装する
+- [x] T017 [US1] `src/ui/pages/ProductFormView.tsx` に共通ProductFormViewを作成し、create modeで利用する
+- [x] T018 [US1] `src/app/products/new/page.tsx` で新規作成ルートをProductFormViewへ接続する
+- [x] T019 [US1] `src/ui/pages/ProductListView.tsx` に登録済み商品項目を表示する最小の商品一覧Viewを実装する
+- [x] T020 [US1] `src/ui/pages/InventoryListView.tsx` に商品項目と現在在庫0を表示する最小の在庫一覧Viewを実装する
+- [x] T021 [US1] `src/app/products/page.tsx`, `src/app/inventory/page.tsx` で商品一覧と在庫一覧ルートを接続する
 
 **Checkpoint**: US1が動作し、独立してテストできる。
 
