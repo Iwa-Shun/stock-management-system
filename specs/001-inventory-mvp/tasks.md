@@ -38,14 +38,14 @@
 
 **Critical**: このフェーズが完了するまで、User Storyの実装を開始してはならない。
 
-- [ ] T006 [P] `src/domain/models/product.ts`, `src/domain/models/stock.ts`, `src/domain/models/stockMovement.ts`, `src/domain/models/dashboard.ts` にProduct、Stock、StockMovement、DashboardSummary、SearchCriteriaの型を定義する
-- [ ] T007 [P] `src/test/fixtures/inventoryFixtures.ts` に商品、在庫、在庫移動の共通テストフィクスチャを追加する
-- [ ] T008 [P] `tests/unit/domain/validation.test.ts` に商品項目、SKU正規化、在庫数量、適正在庫数(0許可・負数禁止・整数のみ)のドメインバリデーションテスト
-- [ ] T009 `src/domain/validation/productValidation.ts`, `src/domain/validation/inventoryValidation.ts` に商品と在庫のバリデーションヘルパーを実装する
-- [ ] T010 [P] `tests/unit/storage/localStorageInventoryRepository.test.ts` に空データ、不正データ、未対応schema、読み込み、保存、クリアのLocalStorageストレージ契約テストを追加する
-- [ ] T011 `src/storage/storageSchema.ts`, `src/storage/inventoryRepository.ts`, `src/storage/localStorageInventoryRepository.ts` にストレージスキーマとRepository境界を実装する
-- [ ] T012 `src/state/inventoryActions.ts`, `src/state/inventoryStore.tsx`, `src/app/providers.tsx` にReact Context + useReducer ベースの在庫状態管理として、reducer、actions、selectors、client Provider連携を追加する
-- [ ] T013 `src/app/dashboard/page.tsx`, `src/app/products/page.tsx`, `src/app/products/new/page.tsx`, `src/app/products/[productId]/edit/page.tsx`, `src/app/inventory/page.tsx`, `src/app/inventory/inflow/page.tsx`, `src/app/inventory/outflow/page.tsx`, `src/app/inventory/history/page.tsx` にAppShellへ接続したApp Routerページのプレースホルダーを追加する
+- [x] T006 [P] `src/domain/models/product.ts`, `src/domain/models/stock.ts`, `src/domain/models/stockMovement.ts`, `src/domain/models/dashboard.ts` にProduct、Stock、StockMovement、DashboardSummary、SearchCriteriaの型を定義する
+- [x] T007 [P] `src/test/fixtures/inventoryFixtures.ts` に商品、在庫、在庫移動の共通テストフィクスチャを追加する
+- [x] T008 [P] `tests/unit/domain/validation.test.ts` に商品項目、SKU正規化、在庫数量、適正在庫数(0許可・負数禁止・整数のみ)のドメインバリデーションテスト
+- [x] T009 `src/domain/validation/productValidation.ts`, `src/domain/validation/inventoryValidation.ts` に商品と在庫のバリデーションヘルパーを実装する
+- [x] T010 [P] `tests/unit/storage/localStorageInventoryRepository.test.ts` に空データ、不正データ、未対応schema、読み込み、保存、クリアのLocalStorageストレージ契約テストを追加する
+- [x] T011 `src/storage/storageSchema.ts`, `src/storage/inventoryRepository.ts`, `src/storage/localStorageInventoryRepository.ts` にストレージスキーマとRepository境界を実装する
+- [x] T012 `src/state/inventoryActions.ts`, `src/state/inventoryStore.tsx`, `src/app/providers.tsx` にReact Context + useReducer ベースの在庫状態管理として、reducer、actions、selectors、client Provider連携を追加する
+- [x] T013 `src/app/dashboard/page.tsx`, `src/app/products/page.tsx`, `src/app/products/new/page.tsx`, `src/app/products/[productId]/edit/page.tsx`, `src/app/inventory/page.tsx`, `src/app/inventory/inflow/page.tsx`, `src/app/inventory/outflow/page.tsx`, `src/app/inventory/history/page.tsx` にAppShellへ接続したApp Routerページのプレースホルダーを追加する
 
 **Checkpoint**: ドメイン型、バリデーション、ストレージ、状態管理、ルート骨格、共通UIが利用可能になっている。
 
