@@ -103,6 +103,8 @@ export function inventoryReducer(
         searchCriteria: action.payload,
       };
     case 'inventory/productRegistered':
+    case 'inventory/productUpdated':
+    case 'inventory/productDeleted':
       return {
         ...state,
         ...action.payload,

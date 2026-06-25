@@ -87,16 +87,16 @@
 
 ### Tests for User Story 2
 
-- [ ] T022 [P] [US2] `tests/unit/domain/productManagement.test.ts` に検索、編集、削除ルールのドメインテストを追加する
-- [ ] T023 [P] [US2] `tests/integration/product-management-flow.test.tsx` に `/products` と `/products/[productId]/edit` の商品一覧・編集UI/統合テストを追加する
+- [x] T022 [P] [US2] `tests/unit/domain/productManagement.test.ts` に検索、編集、削除ルールのドメインテストを追加する
+- [x] T023 [P] [US2] `tests/integration/product-management-flow.test.tsx` に `/products` と `/products/[productId]/edit` の商品一覧・編集UI/統合テストを追加する
 
 ### Implementation for User Story 2
 
-- [ ] T024 [US2] `src/domain/services/searchService.ts`, `src/domain/services/productService.ts` に検索サービスと商品編集/削除操作を実装する
-- [ ] T025 [US2] `src/ui/pages/ProductListView.tsx` に検索コントロール、検索結果なし状態、編集リンク、削除アクションを追加する
-- [ ] T026 [US2] `src/ui/pages/ProductFormView.tsx` を編集モードとバリデーションフィードバックに対応させる
-- [ ] T027 [US2] `src/app/products/[productId]/edit/page.tsx` で編集ルートとproductId検索を接続する
-- [ ] T028 [US2] `src/state/inventoryStore.tsx` で商品編集と削除がLocalStorage連携済み状態を更新するようにする
+- [x] T024 [US2] `src/domain/services/searchService.ts`, `src/domain/services/productService.ts` に検索サービスと商品編集/削除操作を実装する
+- [x] T025 [US2] `src/ui/pages/ProductListView.tsx` に検索コントロール、検索結果なし状態、編集リンク、削除アクションを追加する
+- [x] T026 [US2] `src/ui/pages/ProductFormView.tsx` を編集モードとバリデーションフィードバックに対応させる
+- [x] T027 [US2] `src/app/products/[productId]/edit/page.tsx` で編集ルートとproductId検索を接続する
+- [x] T028 [US2] `src/state/inventoryStore.tsx` で商品編集と削除がLocalStorage連携済み状態を更新するようにする
 
 **Checkpoint**: US2が動作し、独立してテストできる。
 

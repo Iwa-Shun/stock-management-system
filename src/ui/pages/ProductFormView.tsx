@@ -1,9 +1,13 @@
 'use client';
 
-import { type FormEvent, useMemo, useState } from 'react';
+import { type FormEvent, useEffect, useMemo, useRef, useState } from 'react';
 
-import { PRODUCT_UNITS, type ProductInput } from '@/domain/models/product';
-import { registerProduct } from '@/domain/services/productService';
+import {
+  PRODUCT_UNITS,
+  type Product,
+  type ProductInput,
+} from '@/domain/models/product';
+import { editProduct, registerProduct } from '@/domain/services/productService';
 import type { ValidationError } from '@/domain/validation/productValidation';
 import { inventoryActions } from '@/state/inventoryActions';
 import {
@@ -16,7 +20,8 @@ import { FormField } from '@/ui/components/FormField';
 type ProductFormMode = 'create';
 
 type ProductFormViewProps = {
-  mode: ProductFormMode;
+  mode: ProductFormMode | 'edit';
+  productId?: string;
 };
 
 type ProductFormState = {
@@ -45,17 +50,36 @@ const initialFormState: ProductFormState = {
   janCode: '',
 };
 
-export function ProductFormView({ mode }: ProductFormViewProps) {
+export function ProductFormView({ mode, productId }: ProductFormViewProps) {
   const { state, dispatch } = useInventoryStore();
   const [formState, setFormState] =
     useState<ProductFormState>(initialFormState);
   const [errors, setErrors] = useState<ValidationError[]>([]);
   const [successMessage, setSuccessMessage] = useState<string>();
+  const loadedProductIdRef = useRef<string>();
   const formTitle = mode === 'create' ? '商品登録' : '商品編集';
+  const submitLabel = mode === 'create' ? '登録する' : '更新する';
+  const editingProduct = state.products.find(
+    (product) => product.id === productId,
+  );
   const errorByField = useMemo(
     () => new Map(errors.map((error) => [error.field, error.message])),
     [errors],
   );
+
+  useEffect(() => {
+    if (mode !== 'edit' || !editingProduct) {
+      return;
+    }
+    if (loadedProductIdRef.current === editingProduct.id) {
+      return;
+    }
+
+    loadedProductIdRef.current = editingProduct.id;
+    setFormState(toFormState(editingProduct));
+    setErrors([]);
+    setSuccessMessage(undefined);
+  }, [editingProduct, mode]);
 
   function updateField<K extends keyof ProductFormState>(
     field: K,
@@ -71,7 +95,7 @@ export function ProductFormView({ mode }: ProductFormViewProps) {
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    const result = registerProduct(selectInventorySnapshot(state), {
+    const input = {
       sku: formState.sku,
       name: formState.name,
       category: formState.category,
@@ -82,7 +106,12 @@ export function ProductFormView({ mode }: ProductFormViewProps) {
       optimalStockQuantity: parseFormNumber(formState.optimalStockQuantity),
       notes: formState.notes,
       janCode: formState.janCode,
-    });
+    };
+    const snapshot = selectInventorySnapshot(state);
+    const result =
+      mode === 'create'
+        ? registerProduct(snapshot, input)
+        : editProduct(snapshot, productId ?? '', input);
 
     if (!result.ok) {
       setErrors(result.errors);
@@ -90,10 +119,27 @@ export function ProductFormView({ mode }: ProductFormViewProps) {
       return;
     }
 
-    dispatch(inventoryActions.productRegistered(result.snapshot));
-    setFormState(initialFormState);
+    dispatch(
+      mode === 'create'
+        ? inventoryActions.productRegistered(result.snapshot)
+        : inventoryActions.productUpdated(result.snapshot),
+    );
+    if (mode === 'create') {
+      setFormState(initialFormState);
+    }
     setErrors([]);
-    setSuccessMessage('商品を登録しました');
+    setSuccessMessage(
+      mode === 'create' ? '商品を登録しました' : '商品を更新しました',
+    );
+  }
+
+  if (mode === 'edit' && state.initialized && !editingProduct) {
+    return (
+      <section className="space-y-2">
+        <h1 className="text-2xl font-semibold text-slate-950">商品編集</h1>
+        <p className="text-sm text-red-600">商品が見つかりません</p>
+      </section>
+    );
   }
 
   return (
@@ -112,6 +158,7 @@ export function ProductFormView({ mode }: ProductFormViewProps) {
       ) : null}
 
       <form
+        aria-label={`${formTitle}フォーム`}
         className="grid grid-cols-1 gap-4 rounded-lg border border-slate-200 bg-white p-4 md:grid-cols-2"
         onSubmit={handleSubmit}
       >
@@ -271,7 +318,7 @@ export function ProductFormView({ mode }: ProductFormViewProps) {
         </FormField>
 
         <div className="md:col-span-2">
-          <Button type="submit">登録する</Button>
+          <Button type="submit">{submitLabel}</Button>
         </div>
       </form>
     </section>
@@ -280,4 +327,19 @@ export function ProductFormView({ mode }: ProductFormViewProps) {
 
 function parseFormNumber(value: string): number {
   return value.trim() === '' ? Number.NaN : Number(value);
+}
+
+function toFormState(product: Product): ProductFormState {
+  return {
+    sku: product.sku,
+    name: product.name,
+    category: product.category,
+    purchasePrice: String(product.purchasePrice),
+    sellingPrice: String(product.sellingPrice),
+    storageLocation: product.storageLocation,
+    unit: product.unit,
+    optimalStockQuantity: String(product.optimalStockQuantity),
+    notes: product.notes ?? '',
+    janCode: product.janCode ?? '',
+  };
 }

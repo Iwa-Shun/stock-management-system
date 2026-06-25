@@ -19,6 +19,14 @@ export type InventoryAction =
       payload: InventoryStorageSnapshot;
     }
   | {
+      type: 'inventory/productUpdated';
+      payload: InventoryStorageSnapshot;
+    }
+  | {
+      type: 'inventory/productDeleted';
+      payload: InventoryStorageSnapshot;
+    }
+  | {
       type: 'inventory/reset';
       payload: InventoryStorageSnapshot;
     };
@@ -45,6 +53,18 @@ export const inventoryActions = {
   productRegistered(snapshot: InventoryStorageSnapshot): InventoryAction {
     return {
       type: 'inventory/productRegistered',
+      payload: snapshot,
+    };
+  },
+  productUpdated(snapshot: InventoryStorageSnapshot): InventoryAction {
+    return {
+      type: 'inventory/productUpdated',
+      payload: snapshot,
+    };
+  },
+  productDeleted(snapshot: InventoryStorageSnapshot): InventoryAction {
+    return {
+      type: 'inventory/productDeleted',
       payload: snapshot,
     };
   },

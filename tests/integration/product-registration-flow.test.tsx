@@ -6,7 +6,7 @@ import { InventoryProvider } from '@/state/inventoryStore';
 import { ProductFormView } from '@/ui/pages/ProductFormView';
 import { ProductListView } from '@/ui/pages/ProductListView';
 import { InventoryListView } from '@/ui/pages/InventoryListView';
-import { render, screen, waitFor } from '@/test/testUtils';
+import { render, screen, waitFor, within } from '@/test/testUtils';
 
 describe('product registration flow', () => {
   it('creates a product from /products/new flow and shows current stock as 0', async () => {
@@ -23,14 +23,15 @@ describe('product registration flow', () => {
       </InventoryProvider>,
     );
 
-    await user.type(screen.getByLabelText(/^SKU/), 'SKU-100');
-    await user.type(screen.getByLabelText(/^商品名/), 'コピー用紙');
-    await user.type(screen.getByLabelText(/^カテゴリ/), '事務用品');
-    await user.type(screen.getByLabelText(/^仕入価格/), '300');
-    await user.type(screen.getByLabelText(/^販売価格/), '450');
-    await user.type(screen.getByLabelText(/^保管場所/), 'A-10');
-    await user.selectOptions(screen.getByLabelText(/^在庫単位/), '箱');
-    await user.type(screen.getByLabelText(/^適正在庫数/), '12');
+    const form = getProductRegistrationForm();
+    await user.type(form.getByLabelText(/^SKU/), 'SKU-100');
+    await user.type(form.getByLabelText(/^商品名/), 'コピー用紙');
+    await user.type(form.getByLabelText(/^カテゴリ/), '事務用品');
+    await user.type(form.getByLabelText(/^仕入価格/), '300');
+    await user.type(form.getByLabelText(/^販売価格/), '450');
+    await user.type(form.getByLabelText(/^保管場所/), 'A-10');
+    await user.selectOptions(form.getByLabelText(/^在庫単位/), '箱');
+    await user.type(form.getByLabelText(/^適正在庫数/), '12');
     await user.click(screen.getByRole('button', { name: '登録する' }));
 
     expect(await screen.findByText('商品を登録しました')).toBeInTheDocument();
@@ -82,19 +83,24 @@ async function fillRequiredProductFields(
   sku: string,
   name: string,
 ) {
-  await user.clear(screen.getByLabelText(/^SKU/));
-  await user.type(screen.getByLabelText(/^SKU/), sku);
-  await user.clear(screen.getByLabelText(/^商品名/));
-  await user.type(screen.getByLabelText(/^商品名/), name);
-  await user.clear(screen.getByLabelText(/^カテゴリ/));
-  await user.type(screen.getByLabelText(/^カテゴリ/), 'カテゴリ');
-  await user.clear(screen.getByLabelText(/^仕入価格/));
-  await user.type(screen.getByLabelText(/^仕入価格/), '100');
-  await user.clear(screen.getByLabelText(/^販売価格/));
-  await user.type(screen.getByLabelText(/^販売価格/), '150');
-  await user.clear(screen.getByLabelText(/^保管場所/));
-  await user.type(screen.getByLabelText(/^保管場所/), 'A-01');
-  await user.selectOptions(screen.getByLabelText(/^在庫単位/), '個');
-  await user.clear(screen.getByLabelText(/^適正在庫数/));
-  await user.type(screen.getByLabelText(/^適正在庫数/), '5');
+  const form = getProductRegistrationForm();
+  await user.clear(form.getByLabelText(/^SKU/));
+  await user.type(form.getByLabelText(/^SKU/), sku);
+  await user.clear(form.getByLabelText(/^商品名/));
+  await user.type(form.getByLabelText(/^商品名/), name);
+  await user.clear(form.getByLabelText(/^カテゴリ/));
+  await user.type(form.getByLabelText(/^カテゴリ/), 'カテゴリ');
+  await user.clear(form.getByLabelText(/^仕入価格/));
+  await user.type(form.getByLabelText(/^仕入価格/), '100');
+  await user.clear(form.getByLabelText(/^販売価格/));
+  await user.type(form.getByLabelText(/^販売価格/), '150');
+  await user.clear(form.getByLabelText(/^保管場所/));
+  await user.type(form.getByLabelText(/^保管場所/), 'A-01');
+  await user.selectOptions(form.getByLabelText(/^在庫単位/), '個');
+  await user.clear(form.getByLabelText(/^適正在庫数/));
+  await user.type(form.getByLabelText(/^適正在庫数/), '5');
+}
+
+function getProductRegistrationForm() {
+  return within(screen.getByRole('form', { name: '商品登録フォーム' }));
 }
