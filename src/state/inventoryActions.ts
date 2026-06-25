@@ -27,6 +27,10 @@ export type InventoryAction =
       payload: InventoryStorageSnapshot;
     }
   | {
+      type: 'inventory/stockInflowApplied';
+      payload: InventoryStorageSnapshot;
+    }
+  | {
       type: 'inventory/reset';
       payload: InventoryStorageSnapshot;
     };
@@ -65,6 +69,12 @@ export const inventoryActions = {
   productDeleted(snapshot: InventoryStorageSnapshot): InventoryAction {
     return {
       type: 'inventory/productDeleted',
+      payload: snapshot,
+    };
+  },
+  stockInflowApplied(snapshot: InventoryStorageSnapshot): InventoryAction {
+    return {
+      type: 'inventory/stockInflowApplied',
       payload: snapshot,
     };
   },

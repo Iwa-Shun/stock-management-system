@@ -112,15 +112,15 @@
 
 ### Tests for User Story 3
 
-- [ ] T029 [P] [US3] `tests/unit/domain/stockInflow.test.ts` に正の数量、0/負数拒否、在庫増加、履歴作成の入庫ドメインテストを追加する
-- [ ] T030 [P] [US3] `tests/integration/stock-inflow-flow.test.tsx` に `/inventory/inflow` で在庫を増やし履歴を永続化する入庫UI/統合テストを追加する
+- [x] T029 [P] [US3] `tests/unit/domain/stockInflow.test.ts` に正の数量、0/負数拒否、在庫増加、履歴作成の入庫ドメインテストを追加する
+- [x] T030 [P] [US3] `tests/integration/stock-inflow-flow.test.tsx` に `/inventory/inflow` で在庫を増やし履歴を永続化する入庫UI/統合テストを追加する
 
 ### Implementation for User Story 3
 
-- [ ] T031 [US3] `src/domain/services/inventoryService.ts` に入庫サービスと履歴作成を実装する
-- [ ] T032 [US3] `src/ui/pages/StockInView.tsx` に商品セレクト、数量入力、備考入力、バリデーション、送信フローを実装する
-- [ ] T033 [US3] `src/app/inventory/inflow/page.tsx` で入庫ルートをStockInViewへ接続する
-- [ ] T034 [US3] `src/state/inventoryActions.ts`, `src/state/inventoryStore.tsx` に入庫actionをreducerとLocalStorage永続化へ統合する
+- [x] T031 [US3] `src/domain/services/inventoryService.ts` に入庫サービスと履歴作成を実装する
+- [x] T032 [US3] `src/ui/pages/StockInView.tsx` に商品セレクト、数量入力、備考入力、バリデーション、送信フローを実装する
+- [x] T033 [US3] `src/app/inventory/inflow/page.tsx` で入庫ルートをStockInViewへ接続する
+- [x] T034 [US3] `src/state/inventoryActions.ts`, `src/state/inventoryStore.tsx` に入庫actionをreducerとLocalStorage永続化へ統合する
 
 **Checkpoint**: US3が動作し、独立してテストできる。
 
