@@ -136,15 +136,15 @@
 
 ### Tests for User Story 4
 
-- [ ] T035 [P] [US4] `tests/unit/domain/stockOutflow.test.ts` に正の数量、0/負数拒否、在庫減少、在庫超過拒否、拒否時に履歴を作成しない出庫ドメインテストを追加する
-- [ ] T036 [P] [US4] `tests/integration/stock-outflow-flow.test.tsx` に `/inventory/outflow` の成功と在庫超過拒否の出庫UI/統合テストを追加する
+- [x] T035 [P] [US4] `tests/unit/domain/stockOutflow.test.ts` に正の数量、0/負数拒否、在庫減少、在庫超過拒否、拒否時に履歴を作成しない出庫ドメインテストを追加する
+- [x] T036 [P] [US4] `tests/integration/stock-outflow-flow.test.tsx` に `/inventory/outflow` の成功と在庫超過拒否の出庫UI/統合テストを追加する
 
 ### Implementation for User Story 4
 
-- [ ] T037 [US4] `src/domain/services/inventoryService.ts` に出庫バリデーションと履歴作成を追加する
-- [ ] T038 [US4] `src/ui/pages/StockOutView.tsx` に商品セレクト、数量入力、備考入力、在庫超過フィードバック、送信フローを実装する
-- [ ] T039 [US4] `src/app/inventory/outflow/page.tsx` で出庫ルートをStockOutViewへ接続する
-- [ ] T040 [US4] `src/state/inventoryActions.ts`, `src/state/inventoryStore.tsx` に出庫actionをreducerとLocalStorage永続化へ統合する
+- [x] T037 [US4] `src/domain/services/inventoryService.ts` に出庫バリデーションと履歴作成を追加する
+- [x] T038 [US4] `src/ui/pages/StockOutView.tsx` に商品セレクト、数量入力、備考入力、在庫超過フィードバック、送信フローを実装する
+- [x] T039 [US4] `src/app/inventory/outflow/page.tsx` で出庫ルートをStockOutViewへ接続する
+- [x] T040 [US4] `src/state/inventoryActions.ts`, `src/state/inventoryStore.tsx` に出庫actionをreducerとLocalStorage永続化へ統合する
 
 **Checkpoint**: US4が動作し、独立してテストできる。
 

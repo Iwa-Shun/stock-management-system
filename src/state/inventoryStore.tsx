@@ -106,6 +106,7 @@ export function inventoryReducer(
     case 'inventory/productUpdated':
     case 'inventory/productDeleted':
     case 'inventory/stockInflowApplied':
+    case 'inventory/stockOutflowApplied':
       return {
         ...state,
         ...action.payload,
