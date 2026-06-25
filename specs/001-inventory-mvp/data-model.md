@@ -4,21 +4,21 @@
 
 Represents a managed product.
 
-| Field | Type | Required | Rules |
-|-------|------|----------|-------|
-| id | string | yes | Stable internal ID generated in browser |
-| sku | string | yes | Trimmed, non-empty, unique among active products |
-| name | string | yes | Trimmed, non-empty |
-| category | string | yes | Trimmed, non-empty free input |
-| purchasePrice | number | yes | 0 or greater |
-| sellingPrice | number | yes | 0 or greater |
-| storageLocation | string | yes | Trimmed, non-empty |
-| unit | `"個" \| "箱" \| "セット"` | yes | Fixed selection; no custom units in MVP |
-| optimalStockQuantity | number | yes | Integer, 0 or greater |
-| notes | string | no | Trimmed if provided |
-| janCode | string | no | Trimmed if provided; strict format validation out of MVP |
-| createdAt | string | yes | ISO datetime |
-| updatedAt | string | yes | ISO datetime |
+| Field                | Type                       | Required | Rules                                                    |
+| -------------------- | -------------------------- | -------- | -------------------------------------------------------- |
+| id                   | string                     | yes      | Stable internal ID generated in browser                  |
+| sku                  | string                     | yes      | Trimmed, non-empty, unique among active products         |
+| name                 | string                     | yes      | Trimmed, non-empty                                       |
+| category             | string                     | yes      | Trimmed, non-empty free input                            |
+| purchasePrice        | number                     | yes      | 0 or greater                                             |
+| sellingPrice         | number                     | yes      | 0 or greater                                             |
+| storageLocation      | string                     | yes      | Trimmed, non-empty                                       |
+| unit                 | `"個" \| "箱" \| "セット"` | yes      | Fixed selection; no custom units in MVP                  |
+| optimalStockQuantity | number                     | yes      | Integer, 0 or greater                                    |
+| notes                | string                     | no       | Trimmed if provided                                      |
+| janCode              | string                     | no       | Trimmed if provided; strict format validation out of MVP |
+| createdAt            | string                     | yes      | ISO datetime                                             |
+| updatedAt            | string                     | yes      | ISO datetime                                             |
 
 ### Product Rules
 
@@ -31,11 +31,11 @@ Represents a managed product.
 
 Represents current stock quantity for one product.
 
-| Field | Type | Required | Rules |
-|-------|------|----------|-------|
-| productId | string | yes | References Product.id |
-| currentQuantity | number | yes | Integer, always 0 or greater |
-| updatedAt | string | yes | ISO datetime |
+| Field           | Type   | Required | Rules                        |
+| --------------- | ------ | -------- | ---------------------------- |
+| productId       | string | yes      | References Product.id        |
+| currentQuantity | number | yes      | Integer, always 0 or greater |
+| updatedAt       | string | yes      | ISO datetime                 |
 
 ### Stock Rules
 
@@ -48,17 +48,17 @@ Represents current stock quantity for one product.
 
 Represents successful stock inflow or outflow.
 
-| Field | Type | Required | Rules |
-|-------|------|----------|-------|
-| id | string | yes | Stable internal ID generated in browser |
-| productId | string | yes | References Product.id |
-| skuSnapshot | string | yes | Product SKU at operation time |
-| productNameSnapshot | string | yes | Product name at operation time |
-| type | `"inflow" \| "outflow"` | yes | Displayed as 入庫 or 出庫 |
-| quantity | number | yes | Positive integer |
-| resultingQuantity | number | yes | Stock quantity after successful operation |
-| notes | string | no | Trimmed if provided |
-| occurredAt | string | yes | ISO datetime |
+| Field               | Type                    | Required | Rules                                     |
+| ------------------- | ----------------------- | -------- | ----------------------------------------- |
+| id                  | string                  | yes      | Stable internal ID generated in browser   |
+| productId           | string                  | yes      | References Product.id                     |
+| skuSnapshot         | string                  | yes      | Product SKU at operation time             |
+| productNameSnapshot | string                  | yes      | Product name at operation time            |
+| type                | `"inflow" \| "outflow"` | yes      | Displayed as 入庫 or 出庫                 |
+| quantity            | number                  | yes      | Positive integer                          |
+| resultingQuantity   | number                  | yes      | Stock quantity after successful operation |
+| notes               | string                  | no       | Trimmed if provided                       |
+| occurredAt          | string                  | yes      | ISO datetime                              |
 
 ### StockMovement Rules
 
@@ -71,20 +71,20 @@ Represents successful stock inflow or outflow.
 
 Derived view model. Not persisted.
 
-| Field | Type | Source |
-|-------|------|--------|
-| totalProducts | number | Count of active products |
-| totalStockQuantity | number | Sum of Stock.currentQuantity |
-| lowStockCount | number | Count where current quantity is lower than Product.optimalStockQuantity |
-| lowStockProducts | Array | Product + Stock projection |
-| recentMovements | Array | StockMovement ordered by occurredAt descending |
+| Field              | Type   | Source                                                                  |
+| ------------------ | ------ | ----------------------------------------------------------------------- |
+| totalProducts      | number | Count of active products                                                |
+| totalStockQuantity | number | Sum of Stock.currentQuantity                                            |
+| lowStockCount      | number | Count where current quantity is lower than Product.optimalStockQuantity |
+| lowStockProducts   | Array  | Product + Stock projection                                              |
+| recentMovements    | Array  | StockMovement ordered by occurredAt descending                          |
 
 ## SearchCriteria
 
-| Field | Type | Rules |
-|-------|------|-------|
-| sku | string | Optional partial match |
-| name | string | Optional partial match |
+| Field    | Type   | Rules                  |
+| -------- | ------ | ---------------------- |
+| sku      | string | Optional partial match |
+| name     | string | Optional partial match |
 | category | string | Optional partial match |
 
 ## Relationships

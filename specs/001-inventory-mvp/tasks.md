@@ -22,11 +22,11 @@
 
 **Purpose**: Next.js App Router + TypeScript + Tailwind CSS のプロジェクト骨格とテスト基盤を作成する。
 
-- [ ] T001 `package.json`, `next.config.ts`, `tsconfig.json`, `.eslintrc.json`, `tailwind.config.ts`, `postcss.config.js`, `.npmrc`, `pnpm-lock.yaml` にNext.js App Routerとpnpmのプロジェクト設定を作成する
-- [ ] T002 `src/app/layout.tsx`, `src/app/page.tsx`, `src/app/providers.tsx`, `src/app/globals.css` に基本のApp RouterシェルとTailwindエントリを作成する
-- [ ] T003 [P] `vitest.config.ts`, `src/test/testUtils.tsx`, `tests/unit/.gitkeep`, `tests/integration/.gitkeep`, `tests/ui/.gitkeep` に単体/UIテスト基盤を設定する
-- [ ] T004 [P] `src/ui/components/Button.tsx`, `src/ui/components/FormField.tsx`, `src/ui/components/DataTable.tsx`, `src/ui/components/KpiCard.tsx`, `src/ui/components/LowStockBadge.tsx` に共通Tailwind UIプリミティブを追加する
-- [ ] T005 [P] `src/ui/layout/AppShell.tsx` に共通アプリケーションレイアウトコンポーネントを追加する
+- [x] T001 `package.json`, `next.config.mjs`, `tsconfig.json`, `.eslintrc.json`, `.prettierrc`, `.prettierignore`, `tailwind.config.ts`, `postcss.config.js`, `.npmrc`, `pnpm-lock.yaml` にNext.js App Router、pnpm、Prettierのプロジェクト設定を作成する
+- [x] T002 `src/app/layout.tsx`, `src/app/page.tsx`, `src/app/providers.tsx`, `src/app/globals.css` に基本のApp RouterシェルとTailwindエントリを作成する
+- [x] T003 [P] `vitest.config.ts`, `src/test/testUtils.tsx`, `tests/unit/.gitkeep`, `tests/integration/.gitkeep`, `tests/ui/.gitkeep` に単体/UIテスト基盤を設定する
+- [x] T004 [P] `src/ui/components/Button.tsx`, `src/ui/components/FormField.tsx`, `src/ui/components/DataTable.tsx`, `src/ui/components/KpiCard.tsx`, `src/ui/components/LowStockBadge.tsx` に共通Tailwind UIプリミティブを追加する
+- [x] T005 [P] `src/ui/layout/AppShell.tsx` に共通アプリケーションレイアウトコンポーネントを追加する
 
 **Checkpoint**: プロジェクトを起動でき、空のシェルを描画でき、テストコマンドを実行できる。
 

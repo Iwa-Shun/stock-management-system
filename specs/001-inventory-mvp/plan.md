@@ -42,7 +42,7 @@ Gemini Canvas の画面設計とは、画面単位、表示データ、主要コ
 
 ## Constitution Check
 
-*GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
+_GATE: Must pass before Phase 0 research. Re-check after Phase 1 design._
 
 - **MVPのシンプルさ**: PASS. バックエンド、DB、認証、ユーザー管理、CSV、帳票、複数倉庫などは導入しない。実装対象は spec のMVP機能に限定する。
 - **DRYと保守性**: PASS. 商品・在庫・履歴・検索・バリデーションは `src/domain` に集約し、UI側はドメインサービスを呼び出す。
@@ -137,7 +137,7 @@ src/
 
 tailwind.config.ts
 postcss.config.js
-next.config.ts
+next.config.mjs
 .npmrc
 pnpm-lock.yaml
 

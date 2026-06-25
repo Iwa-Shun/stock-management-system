@@ -20,6 +20,7 @@ The UI is implemented with React components in a Next.js App Router application.
 ### Dashboard
 
 Must display:
+
 - Total product count
 - Total stock quantity
 - Low stock product count
@@ -27,12 +28,14 @@ Must display:
 - Recent stock movements ordered newest first
 
 Rules:
+
 - Low stock products are derived from `Stock.currentQuantity < Product.optimalStockQuantity`.
 - Dashboard summary is recalculated from current state, not loaded from persisted summary data.
 
 ### Product List
 
 Must display:
+
 - SKU
 - Product name
 - Category
@@ -42,6 +45,7 @@ Must display:
 - Edit action
 
 Must provide:
+
 - Search by SKU, product name, or category
 - New product action
 - Empty result state when no product matches
@@ -51,6 +55,7 @@ Must provide:
 Must support create and edit.
 
 Required inputs:
+
 - SKU
 - Product name
 - Category
@@ -61,10 +66,12 @@ Required inputs:
 - Optimal stock quantity
 
 Optional inputs:
+
 - Notes
 - JAN code
 
 Validation feedback:
+
 - Missing required fields
 - Duplicate SKU
 - Negative price
@@ -73,6 +80,7 @@ Validation feedback:
 ### Inventory List
 
 Must display:
+
 - SKU
 - Product name
 - Category
@@ -84,31 +92,38 @@ Must display:
 - Inflow/outflow action
 
 Rules:
+
 - Low stock indication appears when current quantity is lower than optimal stock quantity.
 
 ### Stock Inflow
 
 Required inputs:
+
 - Product
 - Quantity
 
 Optional inputs:
+
 - Notes
 
 Rules:
+
 - Quantity must be a positive integer.
 - Successful inflow increases current stock and creates one movement record.
 
 ### Stock Outflow
 
 Required inputs:
+
 - Product
 - Quantity
 
 Optional inputs:
+
 - Notes
 
 Rules:
+
 - Quantity must be a positive integer.
 - Quantity greater than current stock is rejected.
 - Rejected outflow does not change stock and does not create a movement record.
@@ -116,6 +131,7 @@ Rules:
 ### Stock History
 
 Must display:
+
 - Datetime
 - SKU
 - Product name
@@ -125,5 +141,6 @@ Must display:
 - Notes
 
 Rules:
+
 - Movements are ordered newest first by default.
 - Edited product data must remain traceable through product ID plus SKU/name snapshots.

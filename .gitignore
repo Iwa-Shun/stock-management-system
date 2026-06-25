@@ -1,4 +1,5 @@
 node_modules/
+.next/
 dist/
 build/
 *.log
@@ -9,7 +10,8 @@ coverage/
 Thumbs.db
 *.tmp
 *.swp
-.vscode/
+.vscode/*
+!.vscode/settings.json
 .idea/
 
 # Agent / local auth artifacts

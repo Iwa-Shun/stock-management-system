@@ -20,6 +20,7 @@ pnpm dev
 ```
 
 Expected:
+
 - App opens in a browser.
 - No backend process or API credentials are required.
 - Initial state can be empty.
@@ -32,9 +33,27 @@ pnpm test
 ```
 
 Expected:
+
 - Domain tests cover SKU uniqueness, product validation, low-stock判定, inflow/outflow, negative stock prevention, movement creation, and delete rules.
 - Storage tests cover LocalStorage load/save and invalid snapshot fallback.
 - UI/integration tests cover major MVP flows.
+
+## Format
+
+```bash
+pnpm format
+```
+
+To check formatting without writing files:
+
+```bash
+pnpm format:check
+```
+
+Expected:
+
+- Prettier formats TypeScript, React, CSS, JSON, and Markdown files.
+- Tailwind CSS classes are ordered by `prettier-plugin-tailwindcss`.
 
 ## Package Management Policy
 
@@ -54,6 +73,7 @@ Expected:
 4. Confirm Inventory List shows current stock as 0.
 
 Expected:
+
 - Product is saved.
 - Stock record is created with current quantity 0.
 - Reloading the page keeps the product and stock.
@@ -64,6 +84,7 @@ Expected:
 2. Try to register another product with the same trimmed SKU.
 
 Expected:
+
 - Registration is rejected.
 - User sees a validation reason.
 
@@ -74,6 +95,7 @@ Expected:
 3. Confirm inflow.
 
 Expected:
+
 - Current stock increases.
 - One inflow movement is added.
 - Movement stores resulting stock quantity.
@@ -84,6 +106,7 @@ Expected:
 2. Try to outflow quantity 6.
 
 Expected:
+
 - Operation is rejected.
 - Stock remains 5.
 - No movement is created.
@@ -96,6 +119,7 @@ Expected:
 3. Open Inventory List and Dashboard.
 
 Expected:
+
 - Product is shown as low stock because `9 < 10`.
 - Dashboard low stock count includes the product.
 - Dashboard low stock products include the product.
@@ -108,6 +132,7 @@ Expected:
 4. Try to delete it.
 
 Expected:
+
 - Product without movement history is physically deleted with its stock record.
 - Product with movement history cannot be deleted.
 
@@ -119,6 +144,7 @@ Expected:
 4. Open Stock History.
 
 Expected:
+
 - Existing movement remains visible.
 - Movement remains traceable to the product and SKU/name snapshot.
 

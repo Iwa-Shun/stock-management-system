@@ -26,7 +26,7 @@ type ProductRecord = {
   purchasePrice: number;
   sellingPrice: number;
   storageLocation: string;
-  unit: "個" | "箱" | "セット";
+  unit: '個' | '箱' | 'セット';
   optimalStockQuantity: number;
   notes?: string;
   janCode?: string;
@@ -55,7 +55,7 @@ type StockMovementRecord = {
   productId: string;
   skuSnapshot: string;
   productNameSnapshot: string;
-  type: "inflow" | "outflow";
+  type: 'inflow' | 'outflow';
   quantity: number;
   resultingQuantity: number;
   notes?: string;
