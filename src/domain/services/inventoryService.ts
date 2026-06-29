@@ -1,3 +1,4 @@
+import type { InventoryProjection } from '@/domain/models/dashboard';
 import type { Stock } from '@/domain/models/stock';
 import type { StockMovement } from '@/domain/models/stockMovement';
 import {
@@ -41,6 +42,26 @@ export type StockOutflowResult =
       ok: false;
       errors: ValidationError[];
     };
+
+export function projectInventory(
+  snapshot: InventoryStorageSnapshot,
+): InventoryProjection[] {
+  return snapshot.products.map((product) => {
+    const stock = snapshot.stocks.find(
+      (item) => item.productId === product.id,
+    ) ?? {
+      productId: product.id,
+      currentQuantity: 0,
+      updatedAt: product.updatedAt,
+    };
+
+    return {
+      product,
+      stock,
+      isLowStock: stock.currentQuantity < product.optimalStockQuantity,
+    };
+  });
+}
 
 export function listStockMovementsNewestFirst(
   snapshot: InventoryStorageSnapshot,

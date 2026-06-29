@@ -20,19 +20,14 @@ const columns: Array<DataTableColumn<StockMovement>> = [
     render: (movement) => formatDateTime(movement.occurredAt),
   },
   {
-    key: 'productId',
-    header: '商品ID',
-    render: (movement) => movement.productId,
+    key: 'product',
+    header: '商品',
+    render: (movement) => movement.productNameSnapshot,
   },
   {
     key: 'sku',
     header: 'SKU',
     render: (movement) => movement.skuSnapshot,
-  },
-  {
-    key: 'productName',
-    header: '商品名',
-    render: (movement) => movement.productNameSnapshot,
   },
   {
     key: 'type',

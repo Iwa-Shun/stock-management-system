@@ -160,15 +160,15 @@
 
 ### Tests for User Story 5
 
-- [ ] T041 [P] [US5] `tests/unit/domain/inventoryProjection.test.ts` に在庫投影と履歴並び順のテストを追加する
-- [ ] T042 [P] [US5] `tests/integration/inventory-history-flow.test.tsx` に `/inventory` と `/inventory/history` の在庫・履歴UI/統合テストを追加する
+- [x] T041 [P] [US5] `tests/unit/domain/inventoryProjection.test.ts` に在庫投影と履歴並び順のテストを追加する
+- [x] T042 [P] [US5] `tests/integration/inventory-history-flow.test.tsx` に `/inventory` と `/inventory/history` の在庫・履歴UI/統合テストを追加する
 
 ### Implementation for User Story 5
 
-- [ ] T043 [US5] `src/domain/services/inventoryService.ts` に現在在庫、適正在庫、低在庫フラグ、在庫移動履歴の並び順を含む在庫投影ロジックを実装する
-- [ ] T044 [US5] `src/ui/pages/InventoryListView.tsx` にSKU、商品名、カテゴリ、保管場所、単位、現在数量、適正在庫数、低在庫表示、入出庫アクションを含む在庫一覧Viewを完成させる
-- [ ] T045 [US5] `src/ui/pages/StockHistoryView.tsx` に在庫移動カラム、新しい順の表示、空状態を含む在庫履歴Viewを実装する
-- [ ] T046 [US5] `src/app/inventory/history/page.tsx` で履歴ルートをStockHistoryViewへ接続する
+- [x] T043 [US5] `src/domain/services/inventoryService.ts` に現在在庫、適正在庫、低在庫フラグ、在庫移動履歴の並び順を含む在庫投影ロジックを実装する
+- [x] T044 [US5] `src/ui/pages/InventoryListView.tsx` にSKU、商品名、カテゴリ、保管場所、単位、現在数量、適正在庫数、低在庫表示、入出庫アクションを含む在庫一覧Viewを完成させる
+- [x] T045 [US5] `src/ui/pages/StockHistoryView.tsx` に在庫移動カラム、新しい順の表示、空状態を含む在庫履歴Viewを実装する
+- [x] T046 [US5] `src/app/inventory/history/page.tsx` で履歴ルートをStockHistoryViewへ接続する
 
 **Checkpoint**: US5が動作し、独立してテストできる。
 

@@ -3,7 +3,11 @@
 import Link from 'next/link';
 
 import type { InventoryProjection } from '@/domain/models/dashboard';
-import { useInventoryStore } from '@/state/inventoryStore';
+import { projectInventory } from '@/domain/services/inventoryService';
+import {
+  selectInventorySnapshot,
+  useInventoryStore,
+} from '@/state/inventoryStore';
 import { DataTable, type DataTableColumn } from '@/ui/components/DataTable';
 import { LowStockBadge } from '@/ui/components/LowStockBadge';
 
@@ -74,21 +78,7 @@ const columns: Array<DataTableColumn<InventoryProjection>> = [
 
 export function InventoryListView() {
   const { state } = useInventoryStore();
-  const rows = state.products.map((product) => {
-    const stock = state.stocks.find(
-      (item) => item.productId === product.id,
-    ) ?? {
-      productId: product.id,
-      currentQuantity: 0,
-      updatedAt: product.updatedAt,
-    };
-
-    return {
-      product,
-      stock,
-      isLowStock: stock.currentQuantity < product.optimalStockQuantity,
-    };
-  });
+  const rows = projectInventory(selectInventorySnapshot(state));
 
   return (
     <section className="space-y-6">

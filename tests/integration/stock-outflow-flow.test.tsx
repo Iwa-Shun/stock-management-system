@@ -46,9 +46,9 @@ describe('stock outflow flow', () => {
 
     expect(await screen.findByText('出庫を記録しました')).toBeInTheDocument();
     expect(screen.getAllByRole('cell', { name: '7' })).toHaveLength(2);
-    expect(
-      screen.getAllByRole('cell', { name: 'product-outflow' }),
-    ).toHaveLength(1);
+    expect(screen.getAllByRole('cell', { name: '出庫対象商品' })).toHaveLength(
+      2,
+    );
     expect(screen.getAllByRole('cell', { name: 'OUT-001' })).toHaveLength(2);
     expect(screen.getByRole('cell', { name: '出庫' })).toBeInTheDocument();
     expect(screen.getByRole('cell', { name: '3' })).toBeInTheDocument();
