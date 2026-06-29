@@ -201,10 +201,10 @@
 
 **Purpose**: MVP範囲外の機能を追加せずに、MVPの完成度を検証する。
 
-- [ ] T052 [P] `tests/ui/pages/gemini-canvas-alignment.test.tsx` に画面項目・画面遷移・表示列がui-contract.md と一致することを検証する
-- [ ] T053 [P] `tests/integration/local-storage-persistence.test.tsx` にLocalStorageのリロード後永続化の統合カバレッジを追加する
-- [ ] T054 手動検証シナリオを実行し、結果を `specs/001-inventory-mvp/quickstart.md` に記録する
-- [ ] T055 pnpmでlint・test・buildを実行し、発見された不具合を修正する
+- [x] T052 [P] `tests/ui/pages/gemini-canvas-alignment.test.tsx` に画面項目・画面遷移・表示列がui-contract.md と一致することを検証する
+- [x] T053 [P] `tests/integration/local-storage-persistence.test.tsx` にLocalStorageのリロード後永続化の統合カバレッジを追加する
+- [x] T054 手動検証シナリオを実行し、結果を `specs/001-inventory-mvp/quickstart.md` に記録する
+- [x] T055 pnpmでlint・test・buildを実行し、発見された不具合を修正する
 
 ---
 

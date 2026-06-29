@@ -172,3 +172,28 @@ Expected App Router paths:
 - `/inventory/inflow`
 - `/inventory/outflow`
 - `/inventory/history`
+
+## Manual Validation Results
+
+**Date**: 2026-06-29
+
+**Scope**: MVP only. Authentication, authorization, backend APIs, CSV import/export, reporting, multi-location inventory, and other out-of-scope features were not validated.
+
+| Scenario                              | Result | Evidence                                                                                                                                                                                          |
+| ------------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Register Product                      | PASS   | `tests/integration/product-registration-flow.test.tsx` verifies product creation, product list display, inventory list display, initial stock 0, and LocalStorage save.                           |
+| Reject Duplicate SKU                  | PASS   | `tests/integration/product-registration-flow.test.tsx` verifies duplicate trimmed SKU rejection and no product creation.                                                                          |
+| Inflow                                | PASS   | `tests/integration/stock-inflow-flow.test.tsx` verifies positive quantity inflow, stock increase, movement creation, history display, and LocalStorage save.                                      |
+| Reject Invalid Outflow                | PASS   | `tests/integration/stock-outflow-flow.test.tsx` verifies over-stock outflow rejection, unchanged stock, no movement creation, and validation feedback.                                            |
+| Low Stock                             | PASS   | `tests/integration/inventory-history-flow.test.tsx` and `tests/integration/dashboard-flow.test.tsx` verify `currentQuantity < optimalStockQuantity` low-stock display in inventory and dashboard. |
+| Delete Rules                          | PASS   | `tests/integration/product-management-flow.test.tsx` verifies deletion of products without movements and rejection for products with movement history.                                            |
+| History Traceability                  | PASS   | `tests/integration/inventory-history-flow.test.tsx` verifies history columns, SKU/name snapshots, and newest-first ordering.                                                                      |
+| Gemini Canvas / UI Contract Alignment | PASS   | `tests/ui/pages/gemini-canvas-alignment.test.tsx` verifies dashboard, product list/form, inventory list, inflow/outflow, and history screen fields/actions against `ui-contract.md`.              |
+| LocalStorage Reload Persistence       | PASS   | `tests/integration/local-storage-persistence.test.tsx` verifies product, stock, and movement data survive provider remount and are visible in inventory, history, and dashboard views.            |
+
+Final command validation:
+
+- `pnpm format:check`: PASS
+- `pnpm lint`: PASS
+- `pnpm test`: PASS
+- `pnpm build`: PASS
