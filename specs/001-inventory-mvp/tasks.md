@@ -184,14 +184,14 @@
 
 ### Tests for User Story 6
 
-- [ ] T047 [P] [US6] `tests/unit/domain/dashboardSummary.test.ts` に総数、低在庫商品数、低在庫商品、最近の履歴のダッシュボード集計テストを追加する
-- [ ] T048 [P] [US6] `tests/integration/dashboard-flow.test.tsx` に `/dashboard` が永続化済み状態から集計を表示するダッシュボードUI/統合テストを追加する
+- [x] T047 [P] [US6] `tests/unit/domain/dashboardSummary.test.ts` に総数、低在庫商品数、低在庫商品、最近の履歴のダッシュボード集計テストを追加する
+- [x] T048 [P] [US6] `tests/integration/dashboard-flow.test.tsx` に `/dashboard` が永続化済み状態から集計を表示するダッシュボードUI/統合テストを追加する
 
 ### Implementation for User Story 6
 
-- [ ] T049 [US6] `src/domain/services/dashboardService.ts` に総数、低在庫商品、最近の履歴を導出するダッシュボード集計サービスを実装する
-- [ ] T050 [US6] `src/ui/pages/DashboardView.tsx` にKPIカード、低在庫商品リスト、最近の履歴、空状態を含むDashboardViewを実装する
-- [ ] T051 [US6] `src/app/dashboard/page.tsx`, `src/app/page.tsx` でダッシュボードルートとルートページの挙動を接続する
+- [x] T049 [US6] `src/domain/services/dashboardService.ts` に総数、低在庫商品、最近の履歴を導出するダッシュボード集計サービスを実装する
+- [x] T050 [US6] `src/ui/pages/DashboardView.tsx` にKPIカード、低在庫商品リスト、最近の履歴、空状態を含むDashboardViewを実装する
+- [x] T051 [US6] `src/app/dashboard/page.tsx`, `src/app/page.tsx` でダッシュボードルートとルートページの挙動を接続する
 
 **Checkpoint**: US6が動作し、独立してテストできる。
 
